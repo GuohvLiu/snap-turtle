@@ -1,4 +1,4 @@
-# SnapKit
+# 鳄龟截图SnapTurtle
 
 截图、标注、识字、归档，都在一个本地程序里。
 
@@ -25,7 +25,7 @@
 ## 目录结构
 
 ```
-snap-kit/
+snap-turtle/
 ├── apps/
 │   ├── desktop/          # Tauri 2 桌面端
 │   │   ├── src/          # Vue 3 + TypeScript 界面层
@@ -37,11 +37,11 @@ snap-kit/
 │   ├── i18n/             # 语言包 zh-CN / en-US
 │   └── shared/           # 类型、常量、工具
 ├── crates/
-│   ├── snapkit-capture/  # 抓屏
-│   ├── snapkit-overlay/  # 覆盖层与贴图窗口
-│   ├── snapkit-hotkey/   # 全局热键与鼠标手势
-│   ├── snapkit-ai/       # OCR / 翻译 / 推理
-│   └── snapkit-update/   # 更新与验签
+│   ├── SnapTurtle-capture/  # 抓屏
+│   ├── SnapTurtle-overlay/  # 覆盖层与贴图窗口
+│   ├── SnapTurtle-hotkey/   # 全局热键与鼠标手势
+│   ├── SnapTurtle-ai/       # OCR / 翻译 / 推理
+│   └── SnapTurtle-update/   # 更新与验签
 ├── docs/
 └── scripts/
 ```
@@ -61,9 +61,9 @@ snap-kit/
 **路径**
 
 - 构建产物统一输出到各包 `dist/`
-- 用户配置：`%APPDATA%\SnapKit\config.json`（macOS 对应 `~/Library/Application Support/SnapKit`）
-- 模型文件：`%LOCALAPPDATA%\SnapKit\models`，与主程序分离，便携版指向 U 盘
-- 截图库：`%USERPROFILE%\Pictures\SnapKit`，可在设置中改
+- 用户配置：`%APPDATA%\SnapTurtle\config.json`（macOS 对应 `~/Library/Application Support/SnapTurtle`）
+- 模型文件：`%LOCALAPPDATA%\SnapTurtle\models`，与主程序分离，便携版指向 U 盘
+- 截图库：`%USERPROFILE%\Pictures\SnapTurtle`，可在设置中改
 - 前端别名：`@/` 指向当前包 `src`，`@ui/` 指向 `packages/ui`
 
 **端口**
