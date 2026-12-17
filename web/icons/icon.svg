@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">鳄龟截图 SnapTurtle</title>
+  <rect width="512" height="512" rx="104" fill="#16121f"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)"><g transform="translate(256 262) scale(1 0.9) translate(-256 -262)"><path d="M256.0 136.0 L280.9 152.8 L310.7 148.5 L325.8 174.4 L354.5 183.4 L356.9 213.4 L378.8 234.0 L368.0 262.0 L378.8 290.0 L356.9 310.6 L354.5 340.6 L325.8 349.6 L310.7 375.5 L280.9 371.2 L256.0 388.0 L231.1 371.2 L201.3 375.5 L186.2 349.6 L157.5 340.6 L155.1 310.6 L133.2 290.0 L144.0 262.0 L133.2 234.0 L155.1 213.4 L157.5 183.4 L186.2 174.4 L201.3 148.5 L231.1 152.8 Z" fill="#a48cff"/></g><rect x="235" y="241" width="42" height="42" fill="#16121f"/><path d="M58 106 V58 H106 M406 58 H454 V106 M454 406 V454 H406 M106 454 H58 V406" fill="none" stroke="#a48cff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
