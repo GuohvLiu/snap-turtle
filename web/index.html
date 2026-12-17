@@ -68,14 +68,28 @@
         background: var(--accent);
         box-shadow: 0 0 0 4px rgb(94 234 212 / 0.12);
       }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .logo {
+        flex: none;
+        width: 88px;
+        height: 88px;
+        border-radius: 22px;
+      }
+      .titles {
+        min-width: 0;
+      }
       h1 {
-        margin: 22px 0 10px;
+        margin: 8px 0 0;
         font-size: clamp(30px, 5vw, 46px);
         line-height: 1.15;
         letter-spacing: -0.02em;
       }
       .sub {
-        margin: 0 0 28px;
+        margin: 26px 0 28px;
         color: var(--dim);
         font-size: 16px;
         line-height: 1.7;
@@ -131,8 +145,13 @@
   </head>
   <body>
     <main>
-      <div class="mark"><span class="dot"></span>snap.guohv.com · 开发中</div>
-      <h1>鳄龟截图 SnapTurtle</h1>
+      <header class="top">
+        <img class="logo" src="icons/icon.svg" width="88" height="88" alt="鳄龟截图" />
+        <div class="titles">
+          <div class="mark"><span class="dot"></span>snap.guohv.com · 开发中</div>
+          <h1>鳄龟截图 SnapTurtle</h1>
+        </div>
+      </header>
       <p class="sub">
         截图、标注、识字、归档，都在一个本地程序里。框一块区域，画上去的箭头和方框是对象不是像素；框里的字就地识别、就地翻译；截下来的东西有地方放，也能被命令行和编辑器调用。
       </p>
