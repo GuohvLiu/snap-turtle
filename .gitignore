@@ -49,3 +49,7 @@ minisign.key
 .env
 .env.*
 !.env.example
+
+# Wrangler
+.wrangler/
+.dev.vars

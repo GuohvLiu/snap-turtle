@@ -1,4 +1,8 @@
-# 鳄龟截图SnapTurtle
+# 鳄龟截图 SnapTurtle
+
+[![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-5eead4?style=flat-square)](LICENSE)[![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)[![Vue](https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)[![Rust](https://img.shields.io/badge/Rust-2024-dea584?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
+
+站点 [snap.guohv.com](https://snap.guohv.com/)，眼下是一页占位，正式官网等桌面端成型再换。
 
 截图、标注、识字、归档，都在一个本地程序里。
 
@@ -82,6 +86,18 @@ snap-turtle/
 - 冷启动到可截图 ≤ 500 ms
 - 常驻内存 ≤ 80 MB
 - 首次截图到遮罩出现 ≤ 120 ms
+
+## 站点占位
+
+`web/index.html` 是单独一页，跟桌面端不共用代码，交给 Cloudflare Worker 的 assets 直接对外，绑 `snap.guohv.com`。
+
+```powershell
+npm install
+npm run dev      # 本地起在 8787
+npm run deploy   # 发布
+```
+
+推到 `main` 由 `.github/workflows/deploy.yml` 自动发布；仓库 Secrets 里放 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。
 
 **协议**
 
