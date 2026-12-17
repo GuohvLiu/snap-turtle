@@ -1,5 +1,7 @@
 # 鳄龟截图 SnapTurtle
 
+<img src="web/icons/pwa-192.png" width="88" height="88" alt="鳄龟截图" align="right" />
+
 [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-5eead4?style=flat-square)](LICENSE)[![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)[![Vue](https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)[![Rust](https://img.shields.io/badge/Rust-2024-dea584?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
 
 站点 [snap.guohv.com](https://snap.guohv.com/)，眼下是一页占位，正式官网等桌面端成型再换。
