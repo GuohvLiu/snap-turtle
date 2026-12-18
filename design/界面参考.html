@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>鳄龟截图 · 界面参考</title>
+<style>
+/* ---------- 令牌 ---------- */
+:root{
+  --bg:#0b0d10;
+  --panel:#14171c;
+  --panel-2:#1a1e24;
+  --panel-3:#20252c;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --fg:#e8eaed;
+  --fg-2:#9aa1ab;
+  --fg-3:#6d747e;
+  --brand:#2fb27c;
+  --brand-soft:rgba(47,178,124,.14);
+  --brand-line:rgba(47,178,124,.46);
+  --danger:#f2555a;
+  --ai-a:#2fb27c;
+  --ai-b:#7c5cff;
+  --shadow:0 10px 30px rgba(0,0,0,.38);
+  --shadow-p:0 18px 48px rgba(0,0,0,.45);
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Consolas,monospace;
+}
+[data-theme="light"]{
+  --bg:#f4f5f7;
+  --panel:#ffffff;
+  --panel-2:#f7f8fa;
+  --panel-3:#eef0f3;
+  --line:rgba(15,23,42,.10);
+  --line-2:rgba(15,23,42,.16);
+  --fg:#151a20;
+  --fg-2:#5c636e;
+  --fg-3:#8b929c;
+  --brand:#1f8f63;
+  --brand-soft:rgba(31,143,99,.10);
+  --brand-line:rgba(31,143,99,.40);
+  --shadow:0 10px 30px rgba(15,23,42,.14);
+  --shadow-p:0 18px 48px rgba(15,23,42,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font:400 14px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+[data-lang="en"] .zh{display:none!important}
+[data-lang="zh"] .en{display:none!important}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- 外壳 ---------- */
+.top{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 22px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+.brand .mark{width:22px;height:22px;flex:none}
+.brand small{font-weight:400;color:var(--fg-3);font-size:12px}
+.top-actions{display:flex;gap:8px}
+.tbtn{
+  display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;
+  border:1px solid var(--line-2);border-radius:8px;background:transparent;
+  color:var(--fg-2);font:inherit;font-size:12px;cursor:pointer;
+}
+.tbtn:hover{color:var(--fg);border-color:var(--brand-line)}
+.tbtn.on{color:var(--brand);border-color:var(--brand-line);background:var(--brand-soft)}
+
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0;align-items:start}
+.nav{
+  position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;
+  padding:20px 14px 40px 22px;border-right:1px solid var(--line);
+}
+.nav p{margin:0 0 10px;font-size:11px;letter-spacing:.14em;color:var(--fg-3);text-transform:uppercase}
+.nav ol{list-style:none;margin:0 0 22px;padding:0}
+.nav li{margin:1px 0}
+.nav a{
+  display:flex;gap:9px;align-items:baseline;
+  padding:6px 8px;border-radius:7px;color:var(--fg-2);text-decoration:none;font-size:13px;
+}
+.nav a:hover{background:var(--panel-2);color:var(--fg)}
+.nav a b{font:400 11px/1 var(--mono);color:var(--fg-3);min-width:16px}
+.nav .tip{font-size:11.5px;line-height:1.7;color:var(--fg-3);border-top:1px solid var(--line);padding-top:14px}
+
+main{min-width:0;padding:28px 28px 90px}
+.lead{max-width:760px}
+.lead h1{margin:0 0 10px;font-size:26px;line-height:1.35;letter-spacing:.3px}
+.lead h1 em{font-style:normal;color:var(--brand)}
+.lead p{margin:0 0 6px;color:var(--fg-2);font-size:13.5px}
+.lead .rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 8px}
+.lead .rule div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel-2)}
+.lead .rule h4{margin:0 0 4px;font-size:12.5px}
+.lead .rule span{font-size:11.5px;color:var(--fg-3);line-height:1.6}
+
+section.scene{margin:46px 0 0;scroll-margin-top:80px}
+.scene-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:12px;flex-wrap:wrap}
+.scene-head h2{margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:9px}
+.scene-head h2 b{font:400 11px/1 var(--mono);color:var(--fg-3);border:1px solid var(--line-2);border-radius:5px;padding:4px 5px}
+.scene-head p{margin:0;font-size:12px;color:var(--fg-3);max-width:460px;text-align:right}
+
+/* ---------- 模拟桌面 ---------- */
+.desk{
+  position:relative;width:100%;aspect-ratio:16/9;min-height:300px;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 12% 0%,#1b2b34 0%,transparent 55%),
+    radial-gradient(100% 80% at 92% 8%,#26243d 0%,transparent 60%),
+    linear-gradient(160deg,#12171d 0%,#0d1116 55%,#101620 100%);
+}
+.desk::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:34px 34px;pointer-events:none;
+}
+.win{
+  position:absolute;border:1px solid rgba(255,255,255,.07);border-radius:9px;overflow:hidden;
+  background:#12161c;box-shadow:0 22px 48px rgba(0,0,0,.4);
+}
+.win .bar{
+  display:flex;align-items:center;gap:6px;height:26px;padding:0 9px;
+  background:#171c23;border-bottom:1px solid rgba(255,255,255,.05);
+  font:400 10.5px/1 var(--mono);color:#8b929c;white-space:nowrap;overflow:hidden;
+}
+.win .bar i{width:7px;height:7px;border-radius:50%;background:#39414b;flex:none}
+.win .body{padding:12px;display:grid;gap:7px;align-content:start}
+.ln{height:6px;border-radius:3px;background:rgba(255,255,255,.075)}
+.ln.s{width:38%}.ln.m{width:66%}.ln.l{width:88%}
+.ln.hl{background:rgba(47,178,124,.28)}
+.thumb{height:56px;border-radius:6px;background:linear-gradient(135deg,#1f3a44,#2a2450)}
+
+/* ---------- 浮条 ---------- */
+.strip{
+  display:inline-flex;align-items:center;gap:2px;height:40px;padding:0 6px;
+  border-radius:20px;border:1px solid var(--line-2);
+  background:rgba(20,23,28,.86);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:var(--shadow);
+}
+[data-theme="light"] .strip{background:rgba(255,255,255,.92)}
+.strip.v{flex-direction:column;width:40px;height:auto;padding:6px 0}
+.s-btn{
+  position:relative;width:28px;height:28px;border-radius:8px;
+  display:grid;place-items:center;color:var(--fg-2);flex:none;
+}
+.s-btn:hover{background:rgba(255,255,255,.09);color:#fff}
+[data-theme="light"] .s-btn:hover{background:rgba(15,23,42,.06);color:var(--fg)}
+.s-btn.on{background:var(--brand-soft);color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand-line)}
+.s-btn.on.locked::after{content:"";position:absolute;bottom:3px;width:11px;height:2px;border-radius:2px;background:var(--brand)}
+.s-btn.ai{color:#c3b2ff}
+[data-theme="light"] .s-btn.ai{color:#6a4ce0}
+.s-btn.ai::before{
+  content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;
+  background:linear-gradient(135deg,var(--ai-a),var(--ai-b));
+}
+.s-sep{width:1px;height:16px;background:var(--line-2);margin:0 6px;flex:none}
+.strip.v .s-sep{width:16px;height:1px;margin:6px 0}
+.s-primary{
+  display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;flex:none;
+  border-radius:8px;background:var(--brand);color:#03150e;
+  font:600 12px/1 inherit;letter-spacing:.2px;
+}
+.s-ghost{font:500 12px/1 inherit;color:var(--fg-2);padding:0 7px;height:28px;display:inline-flex;align-items:center}
+.kbd{
+  display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;
+  border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;
+  font:400 10.5px/1 var(--mono);color:var(--fg-2);background:var(--panel-2);
+}
+
+/* ---------- 遮罩与选区 ---------- */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sel{position:absolute;border-radius:2px;box-shadow:0 0 0 1px #fff,0 0 0 9999px rgba(0,0,0,.55);cursor:crosshair}
+.h{position:absolute;width:7px;height:7px;background:#fff;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.h.nw{left:-3.5px;top:-3.5px}.h.n{left:calc(50% - 3.5px);top:-3.5px}
+.h.ne{right:-3.5px;top:-3.5px}.h.w{left:-3.5px;top:calc(50% - 3.5px)}
+.h.e{right:-3.5px;top:calc(50% - 3.5px)}.h.sw{left:-3.5px;bottom:-3.5px}
+.h.s{left:calc(50% - 3.5px);bottom:-3.5px}.h.se{right:-3.5px;bottom:-3.5px}
+.chip{
+  position:absolute;top:-24px;left:0;padding:2px 6px;border-radius:5px;
+  background:rgba(10,12,15,.9);color:#fff;font:400 11px/1.5 var(--mono);white-space:nowrap;
+  border:1px solid rgba(255,255,255,.14);
+}
+.cross-v,.cross-h{position:absolute;background:rgba(255,255,255,.28);pointer-events:none}
+.cross-v{width:1px;top:0;bottom:0}
+.cross-h{height:1px;left:0;right:0}
+.lens{
+  position:absolute;width:92px;height:92px;border-radius:50%;overflow:hidden;
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 0 22px rgba(0,0,0,.35);
+  background:#0a0d11;
+}
+.lens::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);
+  background-size:11.5px 11.5px;
+}
+.lens::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(47,178,124,.85)}
+.lens .zl{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font:400 10px/1 var(--mono);color:#cfd6e0;background:rgba(10,12,15,.85);border-radius:4px;padding:3px 5px;white-space:nowrap}
+
+/* ---------- 面板 ---------- */
+.pop{
+  position:absolute;width:240px;border-radius:14px;overflow:hidden;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-p);
+}
+.pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pop-h > span:last-child{color:var(--fg-3);font-weight:400;font-size:11px}
+.pop-b{padding:9px 11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:12px;color:var(--fg-2)}
+.row em{font-style:normal;color:var(--fg);font-size:12px}
+.sws{display:flex;gap:6px}
+.sws i{width:17px;height:17px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.sws i.sel{box-shadow:inset 0 0 0 1px #fff,0 0 0 2px var(--brand-line)}
+.chips{display:flex;gap:5px}
+.chips i{
+  min-width:26px;height:22px;border-radius:5px;display:grid;place-items:center;
+  border:1px solid var(--line-2);font:400 11px/1 var(--mono);color:var(--fg-2);font-style:normal;
+}
+.chips i.sel{border-color:var(--brand-line);background:var(--brand-soft);color:var(--brand)}
+.sl{position:relative;height:4px;border-radius:3px;background:var(--panel-3);flex:1;margin:0 8px}
+.sl i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--brand);display:block}
+[data-theme="light"] .sl i{background:var(--brand)}
+.sl b{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.2);transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw{width:30px;height:17px;border-radius:9px;background:var(--brand);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.sw.off{background:var(--panel-3)}
+.sw.off::after{right:auto;left:2px}
+.inp{
+  display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;border-radius:6px;
+  border:1px solid var(--line-2);background:var(--panel-2);color:var(--fg-3);font-size:11.5px;flex:1;
+}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- 菜单 ---------- */
+.menu{
+  position:absolute;width:196px;padding:5px;border-radius:11px;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-p);font-size:12.5px;
+}
+.menu a{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:6px;color:var(--fg);text-decoration:none}
+.menu a:hover,.menu a.hi{background:var(--brand-soft);color:var(--brand)}
+.menu a span:not(.zh):not(.en){margin-left:auto;color:var(--fg-3);font:400 10.5px/1 var(--mono)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:5px 2px}
+
+/* ---------- 拼装 ---------- */
+.abs{position:absolute}
+.note{
+  display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:12px;color:var(--fg-3);line-height:1.7;
+}
+.note b{color:var(--brand);font-weight:600;flex:none}
+.morph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}
+.morph .cell{
+  position:relative;min-height:190px;border:1px dashed var(--line-2);border-radius:12px;
+  display:grid;place-items:center;background:var(--panel-2);overflow:hidden;
+}
+.morph .cell>label{position:absolute;left:10px;top:8px;font-size:11px;color:var(--fg-3);letter-spacing:.06em}
+.morph .cell>label b{color:var(--brand);font:400 10.5px/1 var(--mono);margin-right:6px}
+.edge-dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(47,178,124,.14),0 0 14px var(--brand)}
+
+/* 相册 */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.gal i{display:block;aspect-ratio:4/3;border-radius:7px;background:linear-gradient(135deg,#1d3b46,#272348);position:relative}
+.gal i:nth-child(2n){background:linear-gradient(135deg,#2a2b48,#1b3b34)}
+.gal i:nth-child(3n){background:linear-gradient(135deg,#332a20,#233240)}
+.gal i.pick{box-shadow:0 0 0 2px var(--brand)}
+.tags{display:flex;gap:5px}
+.tags i{font-style:normal;font-size:11px;padding:3px 7px;border-radius:20px;border:1px solid var(--line-2);color:var(--fg-3)}
+.tags i.on{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand)}
+
+/* 设置 */
+.set{display:grid;grid-template-columns:88px 1fr}
+.set .side{border-right:1px solid var(--line);padding:8px 0}
+.set .side a{display:block;padding:6px 12px;font-size:12px;color:var(--fg-2);text-decoration:none}
+.set .side a.on{color:var(--brand);background:var(--brand-soft);box-shadow:inset 2px 0 0 var(--brand)}
+.set .pane{padding:10px 12px}
+.grp{font-size:11px;color:var(--fg-3);letter-spacing:.08em;margin:6px 0 4px}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:12px;color:var(--fg-2)}
+.krow .keys{display:flex;gap:4px}
+.krow.warn em{color:var(--danger)}
+.warnbar{margin-top:6px;font-size:11px;color:var(--danger);display:flex;gap:5px;align-items:center}
+
+/* 命令面板 */
+.cmd{position:absolute;width:min(480px,86%);border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-p)}
+.cmd .q{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.cmd .q span{color:var(--fg-2);font-size:13px}
+.cmd .q .caret{width:1px;height:15px;background:var(--brand);margin-left:-6px}
+.cmd ul{list-style:none;margin:0;padding:5px}
+.cmd li{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:7px;font-size:12.5px;color:var(--fg-2)}
+.cmd li.hi{background:var(--brand-soft);color:var(--brand)}
+.cmd li span:not(.zh):not(.en){margin-left:auto;display:flex;gap:3px}
+.cmd .foot{padding:7px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--fg-3);display:flex;gap:12px}
+
+@media (max-width:1080px){
+  .shell{grid-template-columns:1fr}
+  .nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}
+  .nav ol{display:flex;flex-wrap:wrap;gap:4px}
+  main{padding:20px 16px 70px}
+  .lead .rule,.morph{grid-template-columns:1fr}
+  .scene-head p{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 3v15h15"/><path d="M3 6h15v15"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></symbol>
+  <symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5"/><path d="M12 5h7v7"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M5 19 19 5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 9-9-3-3-9 9z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/></symbol>
+  <symbol id="i-num" viewBox="0 0 24 24"><path d="M8 7h2v10"/><circle cx="16" cy="9" r="2"/><path d="M14 17h4"/></symbol>
+  <symbol id="i-mosaic" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M4 17l6-9 4 5 3-3 3 7z"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-color" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  <symbol id="i-ocr" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-trans" viewBox="0 0 24 24"><path d="M4 6h8M8 6v1c0 3-2 5-4 6"/><path d="M6 11c1 2 3 3 5 3"/><path d="M13 20l4-10 4 10"/><path d="M14.5 16h5"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 4l1.7 4.3L18 10l-4.3 1.7L12 16l-1.7-4.3L6 10l4.3-1.7z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h8a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l4 4-4 4"/><path d="M19 11h-8a5 5 0 0 0 0 10h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5h11l3 3v11H5z"/><path d="M8 5v6h7V5"/><rect x="8" y="14" width="8" height="5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.5 6.5l1.5 1.5M16 16l1.5 1.5M17.5 6.5L16 8M8 16l-1.5 1.5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 7h6l2 3h8v9H4z"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M6 17l5-5 3 3 2-2 3 4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.4"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></symbol>
+  <symbol id="i-turtle" viewBox="0 0 24 24"><path d="M4 14c0-4.4 3.6-7 8-7s8 2.6 8 7z"/><path d="M4 14h16"/><path d="M12 7V5"/><circle cx="12" cy="4" r="1"/><path d="M3 14v2M21 14v2"/></symbol>
+</svg>
+
+<div class="top">
+  <div class="brand">
+    <svg class="i mark" style="width:22px;height:22px;stroke:var(--brand)"><use href="#i-turtle"/></svg>
+    <div>
+      鳄龟截图 <small>Turtle</small>
+      <small>· <span class="zh">界面参考</span><span class="en">Interface reference</span></small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="langBtn">中文 / EN</button>
+    <button class="tbtn" id="themeBtn"><svg class="i" style="width:14px;height:14px"><use href="#i-eye"/></svg><span class="zh">深浅</span><span class="en">Theme</span></button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="nav">
+    <p><span class="zh">场景</span><span class="en">Scenes</span></p>
+    <ol>
+      <li><a href="#s0"><b>00</b><span class="zh">三种身位</span><span class="en">Three postures</span></a></li>
+      <li><a href="#s1"><b>01</b><span class="zh">待机</span><span class="en">Idle</span></a></li>
+      <li><a href="#s2"><b>02</b><span class="zh">框选</span><span class="en">Capture</span></a></li>
+      <li><a href="#s3"><b>03</b><span class="zh">标注</span><span class="en">Annotate</span></a></li>
+      <li><a href="#s4"><b>04</b><span class="zh">贴图</span><span class="en">Pin</span></a></li>
+      <li><a href="#s5"><b>05</b><span class="zh">识字翻译</span><span class="en">OCR</span></a></li>
+      <li><a href="#s6"><b>06</b><span class="zh">长截图</span><span class="en">Scroll</span></a></li>
+      <li><a href="#s7"><b>07</b><span class="zh">录屏</span><span class="en">Record</span></a></li>
+      <li><a href="#s8"><b>08</b><span class="zh">相册</span><span class="en">Library</span></a></li>
+      <li><a href="#s9"><b>09</b><span class="zh">设置</span><span class="en">Settings</span></a></li>
+      <li><a href="#s10"><b>10</b><span class="zh">命令面板</span><span class="en">Command</span></a></li>
+      <li><a href="#s11"><b>11</b><span class="zh">托盘菜单</span><span class="en">Tray</span></a></li>
+      <li><a href="#s12"><b>12</b><span class="zh">首启</span><span class="en">First run</span></a></li>
+      <li><a href="#s13"><b>13</b><span class="zh">账号与统计</span><span class="en">Account</span></a></li>
+      <li><a href="#s14"><b>14</b><span class="zh">关于与合规</span><span class="en">About</span></a></li>
+    </ol>
+    <p class="tip zh">这是一份静态稿，用来定方向，不是成品界面。尺寸按 1440×900 桌面设计，虚线框只标注位置，不参与最终视觉。</p>
+    <p class="tip en">A static reference, not a built UI. Sized for a 1440×900 desktop; dashed outlines mark position only.</p>
+  </nav>
+
+  <main>
+    <div class="lead">
+      <h1><span class="zh">截图工具的界面，<em>九成时间不该存在</em></span><span class="en">A capture tool's UI <em>shouldn't exist 90% of the time</em></span></h1>
+      <p class="zh">所以这里没有主窗口。只有一条 40 像素高的浮条，会跟选区走、会贴边转向、不工作时缩成一枚光点。功能没有减，藏进了浮条、右键与命令面板。</p>
+      <p class="en">No main window. Just a 40px bar that follows the selection, turns on edge contact, and shrinks to a dot at rest. Nothing was cut — features moved into the bar, the right-click menu and a command palette.</p>
+      <div class="rule">
+        <div>
+          <h4><span class="zh">一条线</span><span class="en">One line</span></h4>
+          <span class="zh">任何时刻屏幕上只有一条浮条，不做两条、不做悬浮气泡群</span>
+          <span class="en">Exactly one bar on screen, never two, never a swarm of bubbles</span>
+        </div>
+        <div>
+          <h4><span class="zh">三种身位</span><span class="en">Three postures</span></h4>
+          <span class="zh">点、横、侧，同一条线换主轴，不是三套界面</span>
+          <span class="en">Dot, horizontal, vertical — one component, swapped axis</span>
+        </div>
+        <div>
+          <h4><span class="zh">右键是全部</span><span class="en">Right-click is everything</span></h4>
+          <span class="zh">极简的代价由右键菜单与 Ctrl+K 兜住，功能不缩水</span>
+          <span class="en">The right-click tree and Ctrl+K pay for the minimalism</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 00 三种身位 -->
+    <section class="scene" id="s0">
+      <div class="scene-head">
+        <h2><b>00</b><span class="zh">三种身位</span><span class="en">Three postures</span></h2>
+        <p class="zh">同一条浮条，三种主轴。点态待机，横态主用，侧态贴边。</p>
+        <p class="en">One bar, three axes: dot at rest, horizontal in use, vertical on edges.</p>
+      </div>
+      <div class="morph">
+        <div class="cell">
+          <label><b>A</b><span class="zh">点态 · 待机</span><span class="en">Dot · idle</span></label>
+          <span class="edge-dot"></span>
+        </div>
+        <div class="cell">
+          <label><b>B</b><span class="zh">横态 · 主形态</span><span class="en">Horizontal</span></label>
+          <div class="strip">
+            <span class="s-btn"><svg class="i"><use href="#i-crop"/></svg></span>
+            <span class="s-btn"><svg class="i"><use href="#i-rect"/></svg></span>
+            <span class="s-btn"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="s-btn"><svg class="i"><use href="#i-text"/></svg></span>
+            <span class="s-sep"></span>
+            <span class="s-btn ai"><svg class="i"><use href="#i-ocr"/></svg></span>
+            <span class="s-btn ai"><svg class="i"><use href="#i-trans"/></svg></span>
+            <span class="s-sep"></span>
+            <span class="s-btn"><svg class="i"><use href="#i-pin"/></svg></span>
+            <span class="s-primary"><svg class="i" style="width:14px;height:14px"><use href="#i-copy"/></svg><span class="zh">复制</span><span class="en">Copy</span></span>
+          </div>
+        </div>
+        <div class="cell">
+          <label><b>C</b><span class="zh">侧态 · 贴边</span><span class="en">Vertical · edge</span></label>
+          <div class="strip v">
+            <span class="s-btn"><svg class="i"><use href="#i-crop"/></svg></span>
+            <span class="s-btn"><svg class="i"><use href="#i-rect"/></svg></span>
+            <span class="s-sep"></span>
+            <span class="s-btn ai"><svg class="i"><use href="#i-ocr"/></svg></span>
+            <span class="s-sep"></span>
+            <span class="s-btn"><svg class="i"><use href="#i-copy"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 待机 -->
+    <section class="scene" id="s1">
+      <div class="scene-head">
+        <h2><b>01</b><span class="zh">待机</span><span class="en">Idle</span></h2>
+        <p class="zh">桌面上只有托盘图标与右缘一枚 6px 光点。鼠标靠近光点才铺开，默认可以关掉。</p>
+        <p class="en">Only a tray icon and a 6px dot on the right edge, expanding on hover. Off by default.</p>
+      </div>
+      <div class="desk">
+        <div class="win" style="left:6%;top:12%;width:46%;height:62%">
+          <div class="bar"><i></i><i></i><i></i>notes.md</div>
+          <div class="body">
+            <div class="ln l"></div><div class="ln m"></div><div class="ln l"></div>
+            <div class="ln s hl"></div><div class="ln m"></div><div class="ln l"></div><div class="ln m"></div>
+            <div class="ln s"></div><div class="ln l"></div><div class="ln m"></div>
+          </div>
+        </div>
+        <div class="win" style="right:9%;top:22%;width:34%;height:52%">
+          <div class="bar"><i></i><i></i><i></i>terminal</div>
+          <div class="body"><div class="ln s"></div><div class="ln m"></div><div class="ln l"></div><div class="ln s"></div></div>
+        </div>
+        <div class="abs" style="right:11px;top:50%;transform:translateY(-50%)"><span class="edge-dot" style="display:block"></span></div>
+        <div class="abs" style="right:14px;bottom:12px;display:flex;gap:9px;align-items:center;color:#9aa1ab">
+          <svg class="i" style="width:15px;height:15px"><use href="#i-turtle"/></svg>
+          <svg class="i" style="width:15px;height:15px;opacity:.5"><use href="#i-dl"/></svg>
+          <span class="mono" style="font-size:10.5px;opacity:.6">10:24</span>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">光点交互：靠近 8px 内展开成横条，离开 2 秒后收回；拖动它可改贴哪一侧屏缘。</span><span class="en">Within 8px it expands into the bar and retracts after 2s; drag to change which edge it hugs.</span></div>
+    </section>
+
+    <!-- 02 框选 -->
+    <section class="scene" id="s2">
+      <div class="scene-head">
+        <h2><b>02</b><span class="zh">框选</span><span class="en">Capture</span></h2>
+        <p class="zh">全屏压暗，八个手柄，尺寸用等宽字。放大镜跟着光标，只显示 8 倍与坐标。</p>
+        <p class="en">Dims the screen, eight handles, mono size readout, an 8× loupe tracking the cursor.</p>
+      </div>
+      <div class="desk">
+        <div class="win" style="left:5%;top:10%;width:52%;height:70%">
+          <div class="bar"><i></i><i></i><i></i>design-review.html</div>
+          <div class="body"><div class="ln l"></div><div class="ln m"></div><div class="ln l"></div><div class="ln s hl"></div><div class="ln m"></div><div class="ln l"></div></div>
+        </div>
+        <div class="win" style="right:6%;top:16%;width:32%;height:56%">
+          <div class="bar"><i></i><i></i><i></i>preview</div>
+          <div class="body"><div class="thumb"></div><div class="ln m"></div><div class="ln s"></div></div>
+        </div>
+
+        <div class="sel" style="left:18%;top:25%;width:44%;height:38%">
+          <span class="chip mono">1280 × 720 · 96%</span>
+          <span class="h nw"></span><span class="h n"></span><span class="h ne"></span>
+          <span class="h w"></span><span class="h e"></span>
+          <span class="h sw"></span><span class="h s"></span><span class="h se"></span>
+        </div>
+        <div class="cross-h" style="top:44%"></div>
+        <div class="cross-v" style="left:62%"></div>
+
+        <div class="lens" style="left:66%;top:49%">
+          <span class="zl mono">8× · 1024, 618</span>
+        </div>
+
+        <div class="strip" style="left:18%;top:66%;margin-top:10px">
+          <span class="s-btn"><svg class="i"><use href="#i-crop"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-expand"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-btn"><svg class="i"><use href="#i-rect"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-ellipse"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-arrow"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-pen"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-text"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-num"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-more"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-btn ai"><svg class="i"><use href="#i-ocr"/></svg></span>
+          <span class="s-btn ai"><svg class="i"><use href="#i-trans"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-btn"><svg class="i"><use href="#i-pin"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-save"/></svg></span>
+          <span class="s-primary"><svg class="i" style="width:14px;height:14px"><use href="#i-copy"/></svg><span class="zh">复制</span><span class="en">Copy</span></span>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">浮条自动避让：下方放得下就放下方，放不下转上方，都放不下贴屏幕最长边。</span><span class="en">Auto-placement: below, else above, else along the longest screen edge.</span></div>
+    </section>
+
+    <!-- 03 标注 -->
+    <section class="scene" id="s3">
+      <div class="scene-head">
+        <h2><b>03</b><span class="zh">标注</span><span class="en">Annotate</span></h2>
+        <p class="zh">属性卡只放四组最常改的：颜色、线宽、圆角、透明度。双击工具锁定，连着画不用重复点。</p>
+        <p class="en">Four property groups only: color, width, radius, opacity. Double-click locks a tool.</p>
+      </div>
+      <div class="desk">
+        <div class="win" style="left:6%;top:12%;width:50%;height:66%">
+          <div class="bar"><i></i><i></i><i></i>README.md</div>
+          <div class="body"><div class="ln m"></div><div class="ln l"></div><div class="ln s hl"></div><div class="ln l"></div></div>
+        </div>
+
+        <div class="sel" style="left:14%;top:22%;width:46%;height:44%">
+          <span class="h nw"></span><span class="h ne"></span><span class="h sw"></span><span class="h se"></span>
+          <svg style="position:absolute;left:6%;top:24%;width:52%;height:34%;overflow:visible">
+            <rect x="0" y="0" width="100%" height="100%" rx="6" fill="none" stroke="#2fb27c" stroke-width="2"/>
+          </svg>
+          <svg style="position:absolute;left:52%;top:14%;width:30%;height:22%;overflow:visible">
+            <path d="M0 40 L70 6" stroke="#ff8a3d" stroke-width="2" fill="none"/>
+            <path d="M70 6 l-9 1 l4 8 z" fill="#ff8a3d"/>
+          </svg>
+          <span class="abs mono" style="left:8%;top:56%;background:var(--brand);color:#04150f;font-size:11px;font-weight:700;border-radius:50%;width:18px;height:18px;display:grid;place-items:center">1</span>
+        </div>
+
+        <div class="strip" style="left:14%;top:68%">
+          <span class="s-btn on locked"><svg class="i"><use href="#i-rect"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-ellipse"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-arrow"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-pen"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-text"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-more"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-btn"><svg class="i"><use href="#i-undo"/></svg></span>
+          <span class="s-btn" style="opacity:.4"><svg class="i"><use href="#i-redo"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-primary"><svg class="i" style="width:14px;height:14px"><use href="#i-copy"/></svg><span class="zh">复制</span><span class="en">Copy</span></span>
+        </div>
+
+        <div class="pop" style="left:14%;top:calc(68% + 46px)">
+          <div class="pop-h"><span class="zh">矩形</span><span class="en">Rectangle</span><span class="mono">R</span></div>
+          <div class="pop-b">
+            <div class="row"><em class="zh">描边</em><em class="en">Stroke</em>
+              <span class="sws">
+                <i class="sel" style="background:#2fb27c"></i><i style="background:#ff8a3d"></i><i style="background:#f2555a"></i>
+                <i style="background:#4c8dff"></i><i style="background:#e8eaed"></i><i style="background:#7c5cff"></i>
+              </span>
+            </div>
+            <div class="row"><em class="zh">线宽</em><em class="en">Width</em>
+              <span class="chips"><i>1</i><i class="sel">2</i><i>4</i></span>
+            </div>
+            <div class="row"><em class="zh">圆角</em><em class="en">Radius</em><span class="sl"><i style="width:38%"></i><b style="left:38%"></b></span><span class="mono" style="font-size:11px">6px</span></div>
+            <div class="row"><em class="zh">不透明度</em><em class="en">Opacity</em><span class="sl"><i style="width:100%"></i><b style="left:100%"></b></span><span class="mono" style="font-size:11px">100</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">左下角短线表示"已锁定"：画完继续用同一个工具；Esc 或再双击解锁。所有元素都是对象，随时改层级与颜色。</span><span class="en">The short underline means locked. Everything stays an editable object.</span></div>
+    </section>
+
+    <!-- 04 贴图 -->
+    <section class="scene" id="s4">
+      <div class="scene-head">
+        <h2><b>04</b><span class="zh">贴图</span><span class="en">Pin</span></h2>
+        <p class="zh">钉在桌面上的图没有窗口边框，鼠标进入才浮出四个圆钮，右键出完整菜单。</p>
+        <p class="en">A pinned image has no chrome. Four round buttons appear on hover, full menu on right-click.</p>
+      </div>
+      <div class="desk">
+        <div class="win" style="left:6%;top:14%;width:54%;height:64%">
+          <div class="bar"><i></i><i></i><i></i>invoice.xlsx</div>
+          <div class="body"><div class="ln l"></div><div class="ln m"></div><div class="ln l"></div><div class="ln m"></div><div class="ln s"></div></div>
+        </div>
+
+        <div class="abs" style="right:14%;top:18%;width:30%;height:38%;border-radius:10px;overflow:hidden;box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)">
+          <div style="height:100%;background:linear-gradient(135deg,#20323c,#2b2550);padding:12px;display:grid;gap:6px;align-content:start">
+            <div class="ln s"></div><div class="ln m"></div><div class="ln l"></div><div class="ln s"></div>
+          </div>
+        </div>
+        <span class="abs" style="right:calc(14% - 12px);top:calc(18% - 12px);width:24px;height:24px;border-radius:50%;background:rgba(20,23,28,.92);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#e8eaed"><svg class="i" style="width:13px;height:13px"><use href="#i-expand"/></svg></span>
+        <span class="abs" style="right:calc(14% + 30%);top:calc(18% - 12px);width:24px;height:24px;border-radius:50%;background:rgba(20,23,28,.92);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#e8eaed"><svg class="i" style="width:13px;height:13px"><use href="#i-eye"/></svg></span>
+        <span class="abs" style="right:calc(14% - 12px);bottom:calc(44% - 12px);width:24px;height:24px;border-radius:50%;background:rgba(20,23,28,.92);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#e8eaed"><svg class="i" style="width:13px;height:13px"><use href="#i-close"/></svg></span>
+        <span class="abs" style="right:calc(14% + 30%);bottom:calc(44% - 12px);width:24px;height:24px;border-radius:50%;background:rgba(20,23,28,.92);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#e8eaed"><svg class="i" style="width:13px;height:13px"><use href="#i-pen"/></svg></span>
+
+        <div class="menu" style="right:calc(14% - 200px);top:62%">
+          <a href="#s4" class="hi"><svg class="i" style="width:15px;height:15px"><use href="#i-pen"/></svg><span class="zh">在贴图上标注</span><span class="en">Annotate</span></a>
+          <a href="#s4"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg><span class="zh">复制</span><span class="en">Copy</span><span>Ctrl C</span></a>
+          <a href="#s4"><svg class="i" style="width:15px;height:15px"><use href="#i-save"/></svg><span class="zh">另存为</span><span class="en">Save as</span><span>Ctrl S</span></a>
+          <hr />
+          <a href="#s4"><svg class="i" style="width:15px;height:15px"><use href="#i-eye"/></svg><span class="zh">鼠标穿透</span><span class="en">Click-through</span><span>T</span></a>
+          <a href="#s4"><svg class="i" style="width:15px;height:15px"><use href="#i-lock"/></svg><span class="zh">锁定位置</span><span class="en">Lock</span><span>L</span></a>
+          <a href="#s4"><svg class="i" style="width:15px;height:15px"><use href="#i-close"/></svg><span class="zh">关闭</span><span class="en">Close</span><span>Esc</span></a>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">Alt + 滚轮调透明度，鼠标中键拖动移位，边缘 6px 内自动吸附对齐。</span><span class="en">Alt+wheel for opacity, middle-drag to move, snaps within 6px of edges.</span></div>
+    </section>
+
+    <!-- 05 识字翻译 -->
+    <section class="scene" id="s5">
+      <div class="scene-head">
+        <h2><b>05</b><span class="zh">识字翻译</span><span class="en">OCR &amp; translate</span></h2>
+        <p class="zh">结果不上弹窗、不遮原文：贴着选区排成行对行，术语命中的词带下划线。</p>
+        <p class="en">No modal, no covering the source: aligned line-by-line beside the selection, glossary terms underlined.</p>
+      </div>
+      <div class="desk">
+        <div class="win" style="left:5%;top:12%;width:44%;height:70%">
+          <div class="bar"><i></i><i></i><i></i>release-notes.txt</div>
+          <div class="body">
+            <div class="ln l"></div><div class="ln m"></div><div class="ln l"></div><div class="ln m"></div><div class="ln s"></div><div class="ln l"></div>
+          </div>
+        </div>
+        <div class="sel" style="left:9%;top:20%;width:32%;height:32%">
+          <span class="chip mono">620 × 260</span>
+          <div class="abs" style="left:6%;right:6%;top:16%;display:grid;gap:7px">
+            <div class="ln l" style="background:rgba(255,255,255,.30)"></div>
+            <div class="ln m" style="background:rgba(255,255,255,.22)"></div>
+            <div class="ln l" style="background:rgba(255,255,255,.30)"></div>
+            <div class="ln s" style="background:rgba(255,255,255,.18)"></div>
+          </div>
+        </div>
+
+        <div class="pop" style="left:44%;top:18%;width:380px">
+          <div class="pop-h">
+            <span><span class="zh">本机识别 · 对照</span><span class="en">Local OCR · side by side</span></span>
+            <span class="mono">0.42s</span>
+          </div>
+          <div class="pop-b" style="display:grid;gap:9px">
+            <div style="display:grid;gap:3px;padding-bottom:7px;border-bottom:1px dashed var(--line)">
+              <div style="font-size:11px;color:var(--fg-3)">原文 · English</div>
+              <div style="font-size:12.5px;color:var(--fg)">Snapshots stay on this device.</div>
+            </div>
+            <div style="display:grid;gap:3px;padding-bottom:7px;border-bottom:1px dashed var(--line)">
+              <div style="font-size:11px;color:var(--fg-3)">译文 · 简体中文</div>
+              <div style="font-size:12.5px;color:var(--fg)">截图留在本机，不上传。</div>
+            </div>
+            <div style="display:grid;gap:3px">
+              <div style="font-size:11px;color:var(--fg-3)">术语</div>
+              <div style="font-size:12.5px;color:var(--fg)"><u style="text-decoration-color:var(--brand);text-underline-offset:2px">GGUF</u> 权重按需下载，<u style="text-decoration-color:var(--brand);text-underline-offset:2px">minisign</u> 校验签名。</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;margin-top:4px">
+              <span class="tags"><i class="on">术语表 3 条</i></span>
+              <span style="flex:1"></span>
+              <span class="s-btn" style="width:26px;height:26px;border:1px solid var(--line-2)"><svg class="i" style="width:13px;height:13px"><use href="#i-copy"/></svg></span>
+              <span class="s-btn ai" style="width:26px;height:26px;border:1px solid var(--line-2)"><svg class="i" style="width:13px;height:13px"><use href="#i-trans"/></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="strip" style="left:9%;top:56%">
+          <span class="s-btn ai on"><svg class="i"><use href="#i-ocr"/></svg></span>
+          <span class="s-btn ai"><svg class="i"><use href="#i-trans"/></svg></span>
+          <span class="s-btn ai"><svg class="i"><use href="#i-ai"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-btn"><svg class="i"><use href="#i-copy"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-more"/></svg></span>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">顶部只显示引擎与耗时，不写"AI 加持"。换引擎在卡右上角，两秒内可切到本地高质或自己的接口。</span><span class="en">Header shows engine and time only. Swap engines from the card corner.</span></div>
+    </section>
+
+    <!-- 06 长截图 -->
+    <section class="scene" id="s6">
+      <div class="scene-head">
+        <h2><b>06</b><span class="zh">长截图</span><span class="en">Scrolling capture</span></h2>
+        <p class="zh">滚动时选区不动，浮条原位换成进度，随时可停；停下立刻能预览拼接处。</p>
+        <p class="en">The selection stays put; the bar becomes progress; stop anytime and preview the seams.</p>
+      </div>
+      <div class="desk">
+        <div class="win" style="left:6%;top:12%;width:44%;height:76%">
+          <div class="bar"><i></i><i></i><i></i>long-article</div>
+          <div class="body">
+            <div class="ln l"></div><div class="ln m"></div><div class="ln l"></div><div class="ln l"></div>
+            <div class="ln m"></div><div class="ln l"></div><div class="ln s"></div><div class="ln l"></div>
+            <div class="ln m"></div><div class="ln l"></div>
+          </div>
+        </div>
+
+        <div class="sel" style="left:9%;top:18%;width:38%;height:62%">
+          <span class="chip mono">↕ 自动滚动中</span>
+          <span class="h nw"></span><span class="h ne"></span><span class="h sw"></span><span class="h se"></span>
+          <div class="abs" style="left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14)">
+            <div style="width:64%;height:100%;background:var(--brand)"></div>
+          </div>
+        </div>
+
+        <div class="strip" style="left:9%;top:82%;margin-top:10px">
+          <span class="s-ghost mono" style="font-size:11.5px;color:var(--fg-2)">已拼 12 屏</span>
+          <span class="s-sep"></span>
+          <span class="s-btn"><svg class="i"><use href="#i-pause"/></svg></span>
+          <span class="s-btn"><svg class="i"><use href="#i-stop"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-ghost"><span class="zh">预览</span><span class="en">Preview</span></span>
+          <span class="s-primary"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg><span class="zh">完成</span><span class="en">Done</span></span>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">识别不到可滚动容器时，底部给一句"改为手动滚轮接力"，不让用户面对一个不动的进度条。</span><span class="en">If no scrollable container is found, it offers manual wheel stitching.</span></div>
+    </section>
+
+    <!-- 07 录屏 -->
+    <section class="scene" id="s7">
+      <div class="scene-head">
+        <h2><b>07</b><span class="zh">录屏</span><span class="en">Recording</span></h2>
+        <p class="zh">录制中不占任何区域：屏幕顶边一条 2px 呼吸光带，浮条缩成计时与两个按钮。</p>
+        <p class="en">While recording: a 2px breathing band on the top edge, and the bar shrinks to a timer plus two buttons.</p>
+      </div>
+      <div class="desk">
+        <div class="abs" style="left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--danger),transparent);opacity:.9"></div>
+
+        <div class="win" style="left:7%;top:14%;width:56%;height:66%">
+          <div class="bar"><i></i><i></i><i></i>demo-app</div>
+          <div class="body"><div class="thumb"></div><div class="ln l"></div><div class="ln m"></div><div class="ln s"></div></div>
+        </div>
+
+        <div class="sel" style="left:7%;top:14%;width:56%;height:66%;box-shadow:0 0 0 1px rgba(242,85,90,.9)">
+          <span class="h nw" style="background:var(--danger)"></span><span class="h ne" style="background:var(--danger)"></span>
+          <span class="h sw" style="background:var(--danger)"></span><span class="h se" style="background:var(--danger)"></span>
+        </div>
+
+        <div class="strip" style="left:7%;top:84%">
+          <span class="s-ghost" style="display:flex;align-items:center;gap:6px">
+            <i style="width:7px;height:7px;border-radius:50%;background:var(--danger);display:block"></i>
+            <span class="mono" style="color:#e8eaed;font-size:12px">00:12</span>
+          </span>
+          <span class="s-sep"></span>
+          <span class="s-btn"><svg class="i"><use href="#i-pause"/></svg></span>
+          <span class="s-btn" style="color:var(--danger)"><svg class="i"><use href="#i-stop"/></svg></span>
+          <span class="s-sep"></span>
+          <span class="s-ghost mono" style="font-size:11px">1080p · 30fps · 有声</span>
+        </div>
+
+        <div class="pop" style="right:6%;bottom:8%;width:210px;text-align:center;padding:14px 10px 16px">
+          <div style="font:600 40px/1 var(--mono);color:var(--fg);letter-spacing:2px">3</div>
+          <div style="margin-top:8px;font-size:11.5px;color:var(--fg-3)"><span class="zh">倒计时 · Esc 取消</span><span class="en">Countdown · Esc to cancel</span></div>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">录完直接落进相册，不跳编辑器；要裁剪或变速再从卡片进二级编辑。首版只做"录 → 存"。</span><span class="en">Recording lands in the library; editing is a second step.</span></div>
+    </section>
+
+    <!-- 08 相册 -->
+    <section class="scene" id="s8">
+      <div class="scene-head">
+        <h2><b>08</b><span class="zh">相册</span><span class="en">Library</span></h2>
+        <p class="zh">从托盘或光点向上弹出，420 宽，不遮整屏；卡片悬停出四个动作。</p>
+        <p class="en">Pops up from the tray at 420px wide; four actions on card hover.</p>
+      </div>
+      <div class="desk" style="min-height:420px">
+        <div class="win" style="left:5%;top:10%;width:46%;height:72%">
+          <div class="bar"><i></i><i></i><i></i>workspace</div>
+          <div class="body"><div class="ln l"></div><div class="ln m"></div><div class="ln l"></div><div class="ln s"></div></div>
+        </div>
+
+        <div class="pop" style="right:4%;bottom:6%;width:420px;height:calc(100% - 12%);display:flex;flex-direction:column">
+          <div class="pop-h">
+            <span><span class="zh">相册</span><span class="en">Library</span></span>
+            <span class="mono">218</span>
+          </div>
+          <div style="padding:8px 11px;border-bottom:1px solid var(--line);display:flex;gap:6px">
+            <span class="inp" style="flex:1"><svg class="i" style="width:13px;height:13px"><use href="#i-search"/></svg><span class="zh">搜文字、标签</span><span class="en">Search text, tags</span></span>
+            <span class="s-btn" style="border:1px solid var(--line-2);width:26px;height:26px"><svg class="i" style="width:13px;height:13px"><use href="#i-set"/></svg></span>
+          </div>
+          <div style="padding:7px 11px;border-bottom:1px solid var(--line)"><span class="tags"><i class="on">今天</i><i>本周</i><i>收藏</i><i>已识别</i></span></div>
+          <div style="padding:10px 11px;overflow:hidden;flex:1">
+            <div class="gal">
+              <i class="pick"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div style="padding:8px 11px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--fg-3)">
+            <svg class="i" style="width:13px;height:13px"><use href="#i-folder"/></svg>
+            <span class="zh">存在 Pictures\Turtle</span><span class="en">In Pictures\Turtle</span>
+            <span style="flex:1"></span>
+            <span class="zh">打开目录</span><span class="en">Open folder</span>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">搜索走本地索引：文件名、OCR 文本、标签三路合并；不上传、不建云索引。</span><span class="en">Local index only: filename, OCR text, tags.</span></div>
+    </section>
+
+    <!-- 09 设置 -->
+    <section class="scene" id="s9">
+      <div class="scene-head">
+        <h2><b>09</b><span class="zh">设置</span><span class="en">Settings</span></h2>
+        <p class="zh">520 宽双栏，改动即时生效，没有"保存"按钮。快捷键冲突当场标红。</p>
+        <p class="en">520px, two columns, changes apply instantly, no Save button. Conflicts flag inline.</p>
+      </div>
+      <div class="desk" style="min-height:440px">
+        <div class="win" style="left:6%;top:12%;width:42%;height:70%">
+          <div class="bar"><i></i><i></i><i></i>anything</div>
+          <div class="body"><div class="ln l"></div><div class="ln m"></div><div class="ln s"></div></div>
+        </div>
+
+        <div class="pop" style="left:54%;top:9%;width:520px">
+          <div class="pop-h"><span><span class="zh">设置</span><span class="en">Settings</span></span><span class="mono">v0.1</span></div>
+          <div class="set">
+            <div class="side">
+              <a href="#s9" class="on"><span class="zh">常规</span><span class="en">General</span></a>
+              <a href="#s9"><span class="zh">截图</span><span class="en">Capture</span></a>
+              <a href="#s9"><span class="zh">标注</span><span class="en">Annotate</span></a>
+              <a href="#s9"><span class="zh">模型</span><span class="en">Models</span></a>
+              <a href="#s9"><span class="zh">快捷键</span><span class="en">Keys</span></a>
+              <a href="#s9"><span class="zh">关于</span><span class="en">About</span></a>
+            </div>
+            <div class="pane">
+              <div class="grp"><span class="zh">语言与外观</span><span class="en">LANGUAGE</span></div>
+              <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">界面语言</span><span class="en">Language</span></em>
+                <span class="chips"><i class="sel">中文</i><i>EN</i></span>
+              </div>
+              <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">主题</span><span class="en">Theme</span></em>
+                <span class="chips"><i class="sel"><span class="zh">跟随系统</span><span class="en">Auto</span></i><i><span class="zh">深</span><span class="en">Dark</span></i><i><span class="zh">浅</span><span class="en">Light</span></i></span>
+              </div>
+              <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">开机自启</span><span class="en">Launch at login</span></em><span class="sw"></span></div>
+              <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">右缘光点</span><span class="en">Edge dot</span></em><span class="sw off"></span></div>
+
+              <div class="grp" style="margin-top:12px"><span class="zh">快捷键</span><span class="en">HOTKEYS</span></div>
+              <div class="krow"><span>区域截图</span><span class="keys"><span class="kbd">Ctrl</span><span class="kbd">Shift</span><span class="kbd">A</span></span></div>
+              <div class="krow"><span>整屏</span><span class="keys"><span class="kbd">F1</span></span></div>
+              <div class="krow warn"><span><span class="zh">识字翻译</span><span class="en">OCR &amp; translate</span></span><span class="keys"><span class="kbd" style="border-color:rgba(242,85,90,.6);color:var(--danger)">Ctrl</span><span class="kbd" style="border-color:rgba(242,85,90,.6);color:var(--danger)">Shift</span><span class="kbd" style="border-color:rgba(242,85,90,.6);color:var(--danger)">A</span></span></div>
+              <div class="warnbar"><svg class="i" style="width:12px;height:12px"><use href="#i-close"/></svg><span class="zh">与"区域截图"重复，换一个组合</span><span class="en">Conflicts with Capture region</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">模型目录在这一页只显示路径与占用，下载与档位选择进二级"模型"，避免设置页变成一个商城。</span><span class="en">Model path lives here; downloads live one level deeper.</span></div>
+    </section>
+
+    <!-- 10 命令面板 -->
+    <section class="scene" id="s10">
+      <div class="scene-head">
+        <h2><b>10</b><span class="zh">命令面板</span><span class="en">Command palette</span></h2>
+        <p class="zh">Ctrl + K。所有命令都在这注册，极简界面的可发现性靠它兜底。</p>
+        <p class="en">Ctrl+K. Every command registers here — this is what pays for the minimal UI.</p>
+      </div>
+      <div class="desk">
+        <div class="win" style="left:8%;top:14%;width:52%;height:66%">
+          <div class="bar"><i></i><i></i><i></i>idle</div>
+          <div class="body"><div class="ln l"></div><div class="ln m"></div><div class="ln s"></div></div>
+        </div>
+
+        <div class="cmd" style="left:20%;top:18%">
+          <div class="q">
+            <svg class="i" style="width:15px;height:15px;color:var(--fg-3)"><use href="#i-search"/></svg>
+            <span>翻</span><span class="caret"></span>
+          </div>
+          <ul>
+            <li class="hi"><svg class="i" style="width:15px;height:15px"><use href="#i-trans"/></svg><span class="zh">截图并翻译</span><span class="en">Capture &amp; translate</span><span><span class="kbd">Ctrl</span><span class="kbd">T</span></span></li>
+            <li><svg class="i" style="width:15px;height:15px"><use href="#i-ocr"/></svg><span class="zh">提取文字</span><span class="en">Extract text</span><span><span class="kbd">Ctrl</span><span class="kbd">O</span></span></li>
+            <li><svg class="i" style="width:15px;height:15px"><use href="#i-folder"/></svg><span class="zh">打开翻译术语表</span><span class="en">Open glossary</span><span><span class="kbd">Ctrl</span><span class="kbd">G</span></span></li>
+            <li><svg class="i" style="width:15px;height:15px"><use href="#i-set"/></svg><span class="zh">切换翻译引擎</span><span class="en">Switch engine</span><span><span class="kbd">Ctrl</span><span class="kbd">E</span></span></li>
+            <li><svg class="i" style="width:15px;height:15px"><use href="#i-pin"/></svg><span class="zh">剪贴板贴图</span><span class="en">Pin clipboard</span><span><span class="kbd">Ctrl</span><span class="kbd">D</span></span></li>
+          </ul>
+          <div class="foot"><span>↑ ↓ 选择</span><span>↵ 执行</span><span>esc 关闭</span></div>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">中文按拼音首字母也能命中："翻" → 翻译相关；英文按前缀。命令表与右键菜单同源，写一处两处都有。</span><span class="en">Pinyin initials work too; the palette and the context menu share one registry.</span></div>
+    </section>
+
+    <!-- 11 托盘 -->
+    <section class="scene" id="s11">
+      <div class="scene-head">
+        <h2><b>11</b><span class="zh">托盘菜单</span><span class="en">Tray menu</span></h2>
+        <p class="zh">一级六项，二级最多三项。找不到的功能不该靠记忆，而该靠这一层。</p>
+        <p class="en">Six top-level items, three max per submenu.</p>
+      </div>
+      <div class="desk" style="min-height:360px">
+        <div class="win" style="left:8%;top:12%;width:46%;height:70%">
+          <div class="bar"><i></i><i></i><i></i>desktop</div>
+          <div class="body"><div class="ln l"></div><div class="ln m"></div></div>
+        </div>
+
+        <div class="menu" style="right:26%;bottom:14%">
+          <a href="#s11" class="hi"><svg class="i" style="width:15px;height:15px"><use href="#i-crop"/></svg><span class="zh">截图</span><span class="en">Capture</span><span>›</span></a>
+          <a href="#s11"><svg class="i" style="width:15px;height:15px"><use href="#i-pin"/></svg><span class="zh">剪贴板贴图</span><span class="en">Pin clipboard</span><span>Ctrl D</span></a>
+          <a href="#s11"><svg class="i" style="width:15px;height:15px"><use href="#i-image"/></svg><span class="zh">相册</span><span class="en">Library</span><span>Ctrl L</span></a>
+          <a href="#s11"><svg class="i" style="width:15px;height:15px"><use href="#i-ai"/></svg><span class="zh">模型</span><span class="en">Models</span></a>
+          <a href="#s11"><svg class="i" style="width:15px;height:15px"><use href="#i-set"/></svg><span class="zh">设置</span><span class="en">Settings</span></a>
+          <hr />
+          <a href="#s11"><svg class="i" style="width:15px;height:15px"><use href="#i-close"/></svg><span class="zh">退出</span><span class="en">Quit</span></a>
+        </div>
+
+        <div class="menu" style="right:calc(26% + 204px);bottom:22%">
+          <a href="#s11"><span class="zh">区域</span><span class="en">Region</span><span>Ctrl Shift A</span></a>
+          <a href="#s11"><span class="zh">窗口</span><span class="en">Window</span><span>Ctrl Shift W</span></a>
+          <a href="#s11"><span class="zh">整屏</span><span class="en">Full screen</span><span>F1</span></a>
+          <a href="#s11"><span class="zh">长截图</span><span class="en">Scrolling</span><span>Ctrl Shift S</span></a>
+          <a href="#s11"><span class="zh">录屏</span><span class="en">Record</span><span>Ctrl Shift R</span></a>
+        </div>
+
+        <div class="abs" style="right:12px;bottom:10px;display:flex;gap:9px;align-items:center;color:#9aa1ab">
+          <svg class="i" style="width:16px;height:16px;color:var(--brand)"><use href="#i-turtle"/></svg>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">托盘图标左键 = 直接进区域截图，不给"打开主界面"这种选项，因为压根没有主界面。</span><span class="en">Left-click the tray icon captures immediately — there is no main window to open.</span></div>
+    </section>
+
+  <!-- 12 首启 -->
+    <section class="scene" id="s12">
+      <div class="scene-head">
+        <h2><b>12</b><span class="zh">首启</span><span class="en">First run</span></h2>
+        <p class="zh">一屏到底，不分步。语言、模型档位、开自启、要不要上报，一页里说完。不登录也能过。</p>
+        <p class="en">One screen, no wizard: language, model tier, autostart, telemetry. No account needed.</p>
+      </div>
+      <div class="desk" style="min-height:520px">
+        <div class="pop" style="left:50%;top:6%;transform:translateX(-50%);width:560px">
+          <div class="pop-h">
+            <span style="display:flex;align-items:center;gap:8px"><svg class="i" style="width:18px;height:18px;color:var(--brand)"><use href="#i-turtle"/></svg><span class="zh">鳄龟截图</span><span class="en">Turtle</span></span>
+            <span class="mono">v0.1.0</span>
+          </div>
+          <div style="padding:12px 14px">
+            <div class="grp"><span class="zh">语言</span><span class="en">LANGUAGE</span></div>
+            <div class="krow" style="padding:2px 0 8px">
+              <span class="chips"><i class="sel">中文</i><i>English</i></span>
+              <span class="mono" style="font-size:11px">可随时改</span>
+            </div>
+
+            <div class="grp"><span class="zh">本地模型</span><span class="en">LOCAL MODEL</span></div>
+            <div class="krow" style="align-items:flex-start">
+              <span style="line-height:1.5">
+                <span class="zh">先选一档，之后在模型中心随时换</span>
+                <span class="en">Pick a tier now, change it later</span>
+              </span>
+              <span class="mono" style="font-size:11px;color:var(--fg-3)">不装也能截图</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:2px 0 10px">
+              <div style="border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:9px;padding:8px 9px">
+                <div style="font-size:12px;color:var(--brand);font-weight:600"><span class="zh">轻</span><span class="en">Light</span></div>
+                <div class="mono" style="font-size:10.5px;color:var(--fg-3);margin-top:2px">0.6B · 412 MB</div>
+                <div style="font-size:10.5px;color:var(--fg-3)"><span class="zh">4 GB 内存起</span><span class="en">4 GB RAM</span></div>
+              </div>
+              <div style="border:1px solid var(--line);border-radius:9px;padding:8px 9px">
+                <div style="font-size:12px;color:var(--fg)"><span class="zh">中</span><span class="en">Balanced</span></div>
+                <div class="mono" style="font-size:10.5px;color:var(--fg-3);margin-top:2px">1.7B · 1.1 GB</div>
+                <div style="font-size:10.5px;color:var(--fg-3)"><span class="zh">8 GB 内存起</span><span class="en">8 GB RAM</span></div>
+              </div>
+              <div style="border:1px solid var(--line);border-radius:9px;padding:8px 9px">
+                <div style="font-size:12px;color:var(--fg)"><span class="zh">稍后再说</span><span class="en">Later</span></div>
+                <div class="mono" style="font-size:10.5px;color:var(--fg-3);margin-top:2px">0 MB</div>
+                <div style="font-size:10.5px;color:var(--fg-3)"><span class="zh">先只用 OCR</span><span class="en">OCR only</span></div>
+              </div>
+            </div>
+
+            <div class="grp"><span class="zh">启动</span><span class="en">STARTUP</span></div>
+            <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">开机自启</span><span class="en">Launch at login</span></em><span class="sw"></span></div>
+
+            <div class="grp"><span class="zh">匿名使用统计</span><span class="en">ANONYMOUS USAGE</span></div>
+            <div class="krow" style="align-items:flex-start">
+              <span style="line-height:1.55;max-width:400px">
+                <span class="zh">只发一条：随机安装号、版本、系统、界面语言。不含截图、不含文字、不存 IP，可随时关。</span>
+                <span class="en">One line a day: random install id, version, OS, locale. No screenshots, no text, no IP. Can be turned off.</span>
+              </span>
+              <span class="sw"></span>
+            </div>
+            <div style="font-size:11px;color:var(--fg-3);margin:4px 0 12px">
+              <span class="zh">在欧盟地区默认关闭，需自己打开。字段清单见隐私页。</span>
+              <span class="en">Off by default in the EU. Full field list in the privacy page.</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
+              <span style="font-size:11px;color:var(--fg-3)">
+                <span class="zh">有账号？可稍后在设置里登录，用于跨设备同步。</span>
+                <span class="en">Have an account? Sign in later for sync.</span>
+              </span>
+              <span style="flex:1"></span>
+              <span style="border:1px solid var(--line-2);border-radius:8px;padding:6px 11px;font-size:12px;color:var(--fg-2)"><span class="zh">登录</span><span class="en">Sign in</span></span>
+              <span style="background:var(--brand);color:#08130e;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:600"><span class="zh">开始用</span><span class="en">Start</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">首启只出现一次。没网也能过这一屏：模型档位写"稍后再说"就跳过下载，之后在托盘里补。</span><span class="en">Shown once. Works offline — "Later" skips the download entirely.</span></div>
+    </section>
+
+    <!-- 13 账号与统计 -->
+    <section class="scene" id="s13">
+      <div class="scene-head">
+        <h2><b>13</b><span class="zh">账号与统计</span><span class="en">Account</span></h2>
+        <p class="zh">三种状态：没登录、输验证码、已登录。注册只换三件事——同步、设备、beta，不解锁任何截图能力。</p>
+        <p class="en">Three states. Signing in buys sync, devices and beta — never a capture feature.</p>
+      </div>
+      <div class="desk" style="min-height:430px">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:18px">
+
+          <div class="pop" style="position:relative;left:auto;top:auto;width:262px">
+            <div class="pop-h"><span><span class="zh">未登录</span><span class="en">Signed out</span></span><span class="mono">460</span></div>
+            <div style="padding:11px 12px">
+              <div style="font-size:11.5px;color:var(--fg-3);line-height:1.55;margin-bottom:8px">
+                <span class="zh">截图、标注、识字、翻译都不用登录。登录只为换台机器还认得你。</span>
+                <span class="en">Capture works without an account. Sign in only to keep settings across machines.</span>
+              </div>
+              <div style="border:1px solid var(--line-2);border-radius:8px;padding:7px 9px;font-size:12px;color:var(--fg-3);display:flex;align-items:center;gap:6px">
+                <svg class="i" style="width:14px;height:14px"><use href="#i-lock"/></svg>
+                <span class="zh">邮箱</span><span class="en">you@example.com</span>
+              </div>
+              <div style="background:var(--brand);color:#08130e;border-radius:8px;padding:7px 0;text-align:center;font-size:12.5px;font-weight:600;margin-top:7px">
+                <span class="zh">发验证码</span><span class="en">Send code</span>
+              </div>
+              <div style="font-size:10.5px;color:var(--fg-3);text-align:center;margin-top:6px">
+                <span class="zh">不发营销邮件，不绑手机号</span>
+                <span class="en">No marketing mail, no phone number</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pop" style="position:relative;left:auto;top:auto;width:262px">
+            <div class="pop-h"><span><span class="zh">输验证码</span><span class="en">Enter code</span></span><span class="mono">04:52</span></div>
+            <div style="padding:12px">
+              <div style="display:flex;gap:5px;justify-content:center;margin-bottom:9px">
+                <b class="mono" style="width:30px;height:36px;border:1px solid var(--line-2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:400">7</b>
+                <b class="mono" style="width:30px;height:36px;border:1px solid var(--line-2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:400">3</b>
+                <b class="mono" style="width:30px;height:36px;border:1px solid var(--brand-line);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:400;color:var(--brand)">5</b>
+                <b class="mono" style="width:30px;height:36px;border:1px solid var(--line-2);border-radius:7px"></b>
+                <b class="mono" style="width:30px;height:36px;border:1px solid var(--line-2);border-radius:7px"></b>
+                <b class="mono" style="width:30px;height:36px;border:1px solid var(--line-2);border-radius:7px"></b>
+              </div>
+              <div class="krow" style="font-size:11.5px"><span class="zh">发到 g•••@qq.com</span><span class="en">Sent to g•••@qq.com</span><span style="color:var(--brand)"><span class="zh">重发</span><span class="en">Resend</span></span></div>
+              <div class="krow" style="font-size:11.5px"><span class="zh">10 分钟内有效，错 5 次作废</span><span class="en">Valid 10 min, 5 tries</span></div>
+            </div>
+          </div>
+
+          <div class="pop" style="position:relative;left:auto;top:auto;width:300px">
+            <div class="pop-h"><span><span class="zh">已登录</span><span class="en">Signed in</span></span><span>guohv@qq.com</span></div>
+            <div style="padding:11px 12px">
+              <div class="grp" style="margin-top:0"><span class="zh">同步</span><span class="en">SYNC</span></div>
+              <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">配置与快捷键</span><span class="en">Config &amp; keys</span></em><span class="sw"></span></div>
+              <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">术语表</span><span class="en">Glossary</span></em><span class="sw"></span></div>
+              <div class="krow"><em style="font-style:normal;color:var(--fg)"><span class="zh">模型偏好</span><span class="en">Model prefs</span></em><span class="sw off"></span></div>
+              <div style="font-size:10.5px;color:var(--fg-3);margin:2px 0 8px">
+                <span class="zh">截图与 OCR 原文从不同步，永远只在本机。</span>
+                <span class="en">Screenshots and OCR text never sync.</span>
+              </div>
+
+              <div class="grp"><span class="zh">设备</span><span class="en">DEVICES</span></div>
+              <div class="krow" style="font-size:11.5px"><span>· Windows 11 · 本机</span><span class="mono" style="color:var(--brand)"><span class="zh">在用</span><span class="en">NOW</span></span></div>
+              <div class="krow" style="font-size:11.5px"><span>· macOS 15 · MacBook</span><span class="zh" style="color:var(--fg-3)">移除</span><span class="en" style="color:var(--fg-3)">Remove</span></div>
+              <div class="krow" style="font-size:11.5px;color:var(--fg-3)"><span class="zh">2 / 5 台</span><span class="en">2 of 5</span></div>
+
+              <div style="display:flex;gap:6px;margin-top:8px;padding-top:9px;border-top:1px solid var(--line)">
+                <span style="flex:1;border:1px solid var(--line-2);border-radius:7px;padding:6px 0;text-align:center;font-size:11.5px;color:var(--fg-2)"><span class="zh">退出本机</span><span class="en">Sign out</span></span>
+                <span style="flex:1;border:1px solid var(--line-2);border-radius:7px;padding:6px 0;text-align:center;font-size:11.5px;color:var(--danger)"><span class="zh">删除数据</span><span class="en">Delete data</span></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">同一个"匿名统计"开关在设置与首启两处出现，两处联动。关掉之后除主动登录与检查更新，客户端一个请求都不发。</span><span class="en">One telemetry switch, two places, always in sync. Off means zero requests.</span></div>
+    </section>
+
+  <!-- 14 关于与合规 -->
+    <section class="scene" id="s14">
+      <div class="scene-head">
+        <h2><b>14</b><span class="zh">关于与合规</span><span class="en">About</span></h2>
+        <p class="zh">许可、隐私、第三方组件、开发者，四块按顺序排。赞助默认折叠成一行，不点看不见。</p>
+        <p class="en">License, privacy, third-party, author. The tip jar stays folded until clicked.</p>
+      </div>
+      <div class="desk" style="min-height:470px">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:18px">
+
+          <div class="pop" style="position:relative;left:auto;top:auto;width:400px">
+            <div class="pop-h"><span><span class="zh">关于</span><span class="en">About</span></span><span class="mono">v0.1.0</span></div>
+            <div style="padding:11px 12px">
+              <div class="krow" style="font-size:11.5px"><span class="zh">版本</span><span class="en">Version</span><span class="mono" style="color:var(--fg-3)">0.1.0 · 2026.12.18</span></div>
+              <div class="krow" style="font-size:11.5px"><span class="zh">许可</span><span class="en">License</span><span class="mono" style="color:var(--fg-3)">MIT</span></div>
+              <div class="krow" style="font-size:11.5px"><span class="zh">商标</span><span class="en">Trademark</span><span class="mono" style="color:var(--fg-3)">名称与图标保留</span></div>
+
+              <div class="grp" style="margin-top:9px"><span class="zh">隐私与统计</span><span class="en">PRIVACY</span></div>
+              <div style="font-size:11.5px;color:var(--fg-2);line-height:1.6">
+                <span class="zh">截图、标注、OCR 原文、译文只在本机，不上传。<br />每日一条匿名心跳：安装号、版本、系统、语言，可关可删。<br />账号可选，只同步配置与术语表。</span>
+                <span class="en">Screenshots, annotations, OCR text stay local.<br />One anonymous ping a day; can be disabled and deleted.<br />Account is optional and syncs config and glossary only.</span>
+              </div>
+              <div class="krow" style="font-size:11.5px;margin-top:6px"><span style="color:var(--brand)"><span class="zh">查看字段清单</span><span class="en">See the exact fields</span></span><span style="color:var(--fg-3)"><span class="zh">清除我的数据</span><span class="en">Erase my data</span></span></div>
+
+              <div class="grp"><span class="zh">第三方</span><span class="en">THIRD-PARTY</span></div>
+              <div style="font-size:11px;color:var(--fg-3);line-height:1.6" class="mono">Tauri 2 · Vue 3 · fabric.js · PaddleOCR · Qwen3 · OPUS-MT</div>
+
+              <div class="grp"><span class="zh">开发者</span><span class="en">AUTHOR</span></div>
+              <div class="krow" style="font-size:11.5px"><span>GuohvLiu</span><span style="color:var(--fg-3)">github.com/GuohvLiu</span></div>
+
+              <div style="display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:11.5px;color:var(--fg-2)">
+                <svg class="i" style="width:13px;height:13px"><use href="#i-check"/></svg>
+                <span class="zh">请我喝咖啡</span><span class="en">Buy me a coffee</span>
+                <span style="flex:1"></span>
+                <span style="color:var(--fg-3)">›</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pop" style="position:relative;left:auto;top:auto;width:262px">
+            <div class="pop-h"><span><span class="zh">请我喝咖啡</span><span class="en">Coffee</span></span><span class="mono">已展开</span></div>
+            <div style="padding:12px;text-align:center">
+              <div style="background:#fff;border-radius:10px;padding:6px;display:inline-block">
+                <img src="assets/support-qr.png" alt="赞赏码" style="display:block;width:132px;height:132px" />
+              </div>
+              <div style="font-size:11.5px;color:var(--fg-2);line-height:1.7;margin-top:9px">
+                <span class="zh">这里没有广告，也没有付费墙。<br />用着顺手，可以请我喝杯咖啡。<br />全凭心意，不影响任何功能。</span>
+                <span class="en">No ads, no paywall.<br />If it helps, buy me a coffee.<br />Entirely optional.</span>
+              </div>
+              <div style="font-size:10.5px;color:var(--fg-3);margin-top:7px">
+                <span class="zh">不弹窗、不提示、不打扰</span>
+                <span class="en">No popups, ever</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="note"><b>○</b><span class="zh">这一屏的所有文案都走 i18n 配置，与 library 的"请我喝咖啡"共用同一套措辞。赞赏码中心已换成龟壳，只覆盖原来放 logo 的白盘，没碰任何码点；换收款账号就换底图重跑 <code style="font-family:var(--mono);font-size:11px;color:var(--fg-2)">design/tools/make-support-qr.py</code>。</span><span class="en">All copy lives in i18n config, same wording as library. The QR center is now the shell, painted only over the logo plate. Swap the base image and rerun the script to change accounts.</span></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const root = document.documentElement;
+document.getElementById('langBtn').addEventListener('click', function () {
+  root.dataset.lang = root.dataset.lang === 'zh' ? 'en' : 'zh';
+  this.classList.toggle('on', root.dataset.lang === 'en');
+});
+document.getElementById('themeBtn').addEventListener('click', function () {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  this.classList.toggle('on', root.dataset.theme === 'light');
+});
+</script>
+</body>
+</html>

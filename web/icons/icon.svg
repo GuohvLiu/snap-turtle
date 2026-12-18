@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
-  <title id="t">鳄龟截图 SnapTurtle</title>
+  <title id="t">鳄龟截图 Turtle</title>
   <path d="M190 150 H322 C352 150 372 172 372 202 V226 h-14 v16 h14 V262 h-14 v16 h14 C372 320 322 366 256 372 C190 366 140 320 140 262 V246 h14 v-16 h-14 V214 h14 v-16 h-14 V202 C140 172 160 150 190 150 Z M277 250 H235 V292 H277 Z" fill="#6f55c9" fill-rule="evenodd"/><path d="M46 104 V46 H104 M408 46 H466 V104 M466 408 V466 H408 M104 466 H46 V408" fill="none" stroke="#6f55c9" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>
