@@ -7,7 +7,11 @@
     "deploy": "wrangler deploy",
     "desktop": "pnpm --filter @turtle/desktop tauri dev",
     "desktop:build": "pnpm --filter @turtle/desktop tauri build",
-    "typecheck": "pnpm --filter @turtle/desktop typecheck"
+    "typecheck": "pnpm --filter @turtle/desktop typecheck",
+    "check:msvc": "pwsh -NoProfile -File scripts/msvc-env.ps1 -Check",
+    "fix:msvc": "pwsh -NoProfile -File scripts/msvc-env.ps1",
+    "check:i18n": "node scripts/i18n-check.mjs",
+    "check": "pnpm typecheck && pnpm check:i18n && pnpm check:msvc"
   },
   "devDependencies": {
     "wrangler": "^4.173.1"

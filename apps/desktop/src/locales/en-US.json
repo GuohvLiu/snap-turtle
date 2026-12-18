@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "Turtle",
+    "product": "Turtle"
+  },
+  "bar": {
+    "connecting": "Loading",
+    "failed": "Unavailable"
+  },
+  "tray": {
+    "tooltip": "Turtle",
+    "capture": "Capture",
+    "region": "Region",
+    "window": "Window",
+    "full": "Full screen",
+    "scroll": "Scrolling",
+    "record": "Record",
+    "pin": "Pin clipboard",
+    "album": "Library",
+    "models": "Models",
+    "settings": "Settings",
+    "quit": "Quit"
+  }
+}

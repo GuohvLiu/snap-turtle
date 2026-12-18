@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { strings } from "@/i18n";
 
 type AppInfo = {
   product: string;
@@ -12,6 +13,7 @@ type AppInfo = {
 
 const info = ref<AppInfo | null>(null);
 const failure = ref("");
+const text = strings;
 
 function onKey(event: KeyboardEvent) {
   if (event.key === "Escape") {
@@ -36,10 +38,10 @@ onUnmounted(() => {
 <template>
   <div class="bar">
     <span class="dot" />
-    <span class="name">Turtle</span>
+    <span class="name">{{ text.app.name }}</span>
     <span v-if="info" class="meta">{{ info.version }} · {{ info.platform }} / {{ info.arch }}</span>
-    <span v-else-if="failure" class="meta err">{{ failure }}</span>
-    <span v-else class="meta">连接中…</span>
+    <span v-else-if="failure" class="meta err" :title="failure">{{ text.bar.failed }}</span>
+    <span v-else class="meta">{{ text.bar.connecting }}</span>
   </div>
 </template>
 

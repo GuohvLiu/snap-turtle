@@ -32,6 +32,25 @@
 
 **181 项功能能不能全做到**：没有一项是这套栈做不到的，但有四项要降级验收——编辑画面文字、接入系统搜索、公式转 LaTeX、HDR 精准校色；两项受平台限制——Wayland 录屏每次要系统确认、商店版大模型改成用户主动下载。另有三笔钱要先花：Apple 开发者账号 99 美元/年、Windows 直发版签名、微软商店 19 美元一次性。逐条写在 `docs/技术选型.md` 第十二节。
 
+## 开发环境
+
+三样东西缺一不可：Rust（MSVC 工具链）、Node 22 与 pnpm、Visual Studio Build Tools 的「使用 C++ 的桌面开发」负载（含 Windows 10/11 SDK）。
+
+Build Tools 那一步最容易漏，而且漏了不报「没装 VS」，只报找不到编译器。原因是 `tauri-build` 要用 C++ 编译器把图标和版本信息写进 exe，构建时找 `cl.exe`；Rust 自己链接时找 `link.exe`。这两样、以及编译器要用的头文件与库路径，平时都靠 `vcvars64.bat` 临时注入，直接在 PowerShell 里跑 `pnpm desktop` 是拿不到的。
+
+做法是把工具集目录、`INCLUDE`、`LIB` 写进用户环境变量，脚本已经备好：
+
+    pnpm check:msvc     # 只比对，和磁盘上的不一致时退出码 1
+    pnpm fix:msvc       # 写回用户环境变量
+
+脚本从注册表和磁盘上找当前最新的工具集与 SDK，不写死版本号。更新 Build Tools 之后工具集目录会换成新版本（例如 `14.44.35207` 变 `14.5x`），原来那三条就指向不存在的路径，症状依旧是 `failed to find tool "cl.exe"`——跑一次 `fix:msvc`，重开终端就好。写完必须重开终端，已经在运行的窗口认不到新变量。
+
+另外两件事值得先做。
+
+**编译产物挪盘**。默认落在 `apps/desktop/src-tauri/target`，这个项目编完 3–6 GB。设一个用户变量 `CARGO_TARGET_DIR`，值填 `F:\CodingMan\turtle\.cargo-target`，C 盘就干净了；`.gitignore` 里已经忽略。
+
+**别用 Git Bash 编译**。Git 自带一个同名的 `link.exe`（coreutils 的 link），会抢在 MSVC 前面被调用，报 `link: extra operand`。用 PowerShell 或 cmd，VS Code 里集成的 PowerShell 终端也可以。
+
 ## 界面
 
 没有主窗口。待机只有托盘图标，按下热键出现一条 40 像素浮条，截完就散；相册、设置、模型中心都是从浮条或托盘长出来的面板。
@@ -361,7 +380,8 @@ turtle/
 **文案**
 
 - 界面、官网、错误提示的所有可见文字一律走 i18n key，不在组件里硬编码中英文
-- 新增 key 同时补 `zh-CN` 与 `en-US`，缺一由 `scripts/i18n-check.mjs` 在 CI 拦下
+- 新增 key 同时补 `zh-CN` 与 `en-US`，两侧缺一条，或源码里冒出中文，`pnpm check:i18n` 都会报错
+- 语言文件只有一份，前端与 Rust 各自读同一个 JSON：`apps/desktop/src/locales/`
 
 **性能预算**（CI 校验，先告警后阻断）
 

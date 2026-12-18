@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "鳄龟截图",
+    "product": "Turtle"
+  },
+  "bar": {
+    "connecting": "读取中",
+    "failed": "读取失败"
+  },
+  "tray": {
+    "tooltip": "鳄龟截图",
+    "capture": "截图",
+    "region": "区域",
+    "window": "窗口",
+    "full": "整屏",
+    "scroll": "长截图",
+    "record": "录屏",
+    "pin": "剪贴板贴图",
+    "album": "相册",
+    "models": "模型",
+    "settings": "设置",
+    "quit": "退出"
+  }
+}

@@ -32,6 +32,25 @@ Tauri 2 as the shell, Vue 3 with TypeScript for the interface, Rust for system w
 
 **Can all 181 features actually be built?** None of them is out of reach for this stack, but four are accepted with a fallback: editing text burned into an image, hooking into system search, formula-to-LaTeX, and exact HDR color. Two are limited by the platform: Wayland asks for confirmation on every screen recording, and the store build has large models downloaded on demand by the user. Three paid items are recognised up front — Apple Developer at 99 USD/year, Windows code signing for direct distribution, and the Microsoft Store at 19 USD once. Signing, notarization, and the store account are **not** being purchased yet: the build, signature check, and packaging paths are wired so a certificate and an account are the only things left to fill in when we go live. Details are in section 12 of `docs/技术选型.md`.
 
+## Development setup
+
+Three things, all required: Rust with the MSVC toolchain, Node 22 plus pnpm, and the Visual Studio Build Tools workload "Desktop development with C++" (including the Windows 10/11 SDK).
+
+The Build Tools step is the one people skip, and skipping it never says "Visual Studio missing" — it says compiler not found. `tauri-build` runs a C++ compiler to stamp the icon and version info into the exe and looks for `cl.exe`; Rust itself looks for `link.exe` when linking. Both, plus the include and library paths the compiler needs, normally come from `vcvars64.bat` for a single shell, so a plain `pnpm desktop` will not find them.
+
+The fix is to put the toolset directory, `INCLUDE` and `LIB` into the user environment. There is a script for it:
+
+    pnpm check:msvc     # compare only, exits 1 when it drifts
+    pnpm fix:msvc       # write the user environment back
+
+The script reads the newest toolset and SDK from the registry and disk, so no version numbers are hardcoded. After a Build Tools update the toolset folder changes (for example `14.44.35207` to `14.5x`) and those values point at nothing again — same `failed to find tool "cl.exe"` symptom. Run `fix:msvc` and reopen the terminal. Already open windows keep the old environment.
+
+Two more worth doing first.
+
+**Move the build output.** It lands in `apps/desktop/src-tauri/target`, about 3–6 GB for this project. Set a user variable `CARGO_TARGET_DIR` to `F:\CodingMan\turtle\.cargo-target` and the system drive stays clean; the path is already in `.gitignore`.
+
+**Do not build from Git Bash.** Git ships its own `link.exe` (the coreutils `link`), which takes precedence over the MSVC one and fails with `link: extra operand`. Use PowerShell or cmd; the integrated PowerShell terminal in VS Code is fine.
+
 ## Interface
 
 There is no main window. At rest only a tray icon exists; a 40-pixel floating bar appears on the hotkey and disappears once you are done. Library, settings, and model center open as narrow panels growing out of the bar or the tray.
@@ -361,7 +380,8 @@ Written before any code — direction first, implementation second.
 **Copy**
 
 - Every visible string in the app, the site, and error messages goes through an i18n key; no hardcoded Chinese or English in components
-- A new key ships with both `zh-CN` and `en-US`; a missing one fails CI in `scripts/i18n-check.mjs`
+- A new key ships with both `zh-CN` and `en-US`; a missing one, or stray Chinese in the source, fails `pnpm check:i18n`
+- One set of language files only, and both the front end and Rust read the same JSON: `apps/desktop/src/locales/`
 
 **Performance budget** (checked in CI, reported, then enforced)
 
