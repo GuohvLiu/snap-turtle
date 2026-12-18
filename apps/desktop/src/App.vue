@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 
 type AppInfo = {
   product: string;
@@ -12,12 +13,23 @@ type AppInfo = {
 const info = ref<AppInfo | null>(null);
 const failure = ref("");
 
+function onKey(event: KeyboardEvent) {
+  if (event.key === "Escape") {
+    void getCurrentWindow().hide();
+  }
+}
+
 onMounted(async () => {
+  window.addEventListener("keydown", onKey);
   try {
     info.value = await invoke<AppInfo>("app_info");
   } catch (err) {
     failure.value = String(err);
   }
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", onKey);
 });
 </script>
 
