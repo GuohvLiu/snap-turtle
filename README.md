@@ -405,6 +405,8 @@ npm run deploy   # 发布
 
 密钥按仓库各存一份，不跨仓库共享。桌面端的安装包将来走 Releases，仓库里有 `v*` 标签的约定，发布前先把标签打上，安装包与 `latest.json` 一起传。
 
+这个令牌能改已有的 Worker，但建不了新的，头一次会栽在 `workers/scripts/turtle/assets-upload-session` 上，报 `No access to the specified resource`。所以新 Worker 的第一次上线在本机做：`npx wrangler login` 之后 `npm run deploy`，脚本建出来以后 Actions 才接得住。
+
 **商店侧（Windows 主渠道）**
 
 1. 注册 Microsoft 合作伙伴中心账号，开发者类型选"个人"，一次性费用约 19 美元
