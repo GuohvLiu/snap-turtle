@@ -2,6 +2,8 @@
 
 <img src="web/icons/pwa-192.png" width="88" height="88" alt="鳄龟截图" align="right" />
 
+**中文** | [English](README.en.md)
+
 [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-5eead4?style=flat-square)](LICENSE)[![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)[![Vue](https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)[![Rust](https://img.shields.io/badge/Rust-2024-dea584?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
 
 站点 [turtle.guohv.com](https://turtle.guohv.com/)，眼下是一页占位，正式官网等桌面端成型再换。
@@ -326,10 +328,10 @@ turtle/
 | `docs/开发路线.md` | P0–P6 阶段、Rust 学习线、风险清单 |
 | `docs/官网规划.md` | 工程参数风、九个板块、部署与预算 |
 | `docs/账号统计.md` | 匿名心跳、可选注册、同步边界、隐私与成本 |
-| `docs/决策记录.md` | 已定 35 条 + 5 个待实测项 |
+| `docs/决策记录.md` | 已定 38 条 + 5 个待实测项 |
 | `design/界面参考.html` | 十四个场景的静态稿，可切中英文与深浅色 |
 
-**已定的几件大事**：Tauri 2（D-02）；中文名鳄龟截图、英文 Turtle、命令行与域名用小写 turtle、域名 turtle.guohv.com（D-15、D-32）；没有主窗口、只有浮条（D-16）；微软商店为主渠道、商店版停用内置更新器（D-17）；录屏算首发但排 P4（D-18）；做企业离线包（D-19）；Rust 笔记边做边记，收尾成卷放进 library（D-20）；内容后端只有一层最小边缘，匿名心跳默认开可关（D-01、D-22）；注册可选，只加跨设备同步（D-23）；上传分享整块不做（D-25）；三档全做、范围冻结（D-33）；可行性按有降级路径验收（D-34）；功能只有一个出处（D-35）。
+**已定的几件大事**：Tauri 2（D-02）；中文名鳄龟截图、英文 Turtle、命令行与域名用小写 turtle、域名 turtle.guohv.com（D-15、D-32）；没有主窗口、只有浮条（D-16）；微软商店为主渠道、商店版停用内置更新器（D-17）；录屏算首发但排 P4（D-18）；做企业离线包（D-19）；Rust 笔记边做边记，收尾成卷放进 library（D-20）；内容后端只有一层最小边缘，匿名心跳默认开可关（D-01、D-22）；注册可选，只加跨设备同步（D-23）；上传分享整块不做（D-25）；三档全做、范围冻结（D-33）；可行性按有降级路径验收（D-34）；功能只有一个出处（D-35）；签名、公证、商店账号先挂起，代码天生支持（D-36）；Wayland 与商店模型用引导页交代（D-37）；体积目标 20MB、硬上限 25MB（D-38）。
 
 ## 工程约定
 
@@ -361,9 +363,9 @@ turtle/
 - 界面、官网、错误提示的所有可见文字一律走 i18n key，不在组件里硬编码中英文
 - 新增 key 同时补 `zh-CN` 与 `en-US`，缺一由 `scripts/i18n-check.mjs` 在 CI 拦下
 
-**性能预算**（CI 校验，超限即失败）
+**性能预算**（CI 校验，先告警后阻断）
 
-- 安装包 ≤ 20 MB（不含按需下载的模型）
+- 安装包：目标 ≤ 20 MB，硬上限 25 MB（不含按需下载的模型），20 MB 超了只告警
 - 冷启动到可截图 ≤ 500 ms
 - 常驻内存 ≤ 80 MB
 - 首次截图到遮罩出现 ≤ 120 ms

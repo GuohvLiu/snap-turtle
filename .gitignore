@@ -26,6 +26,7 @@ Thumbs.db
 
 # Rust
 target/
+.cargo-target/
 **/*.rs.bk
 Cargo.lock.bak
 

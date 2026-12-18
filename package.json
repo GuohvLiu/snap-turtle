@@ -1,10 +1,13 @@
 {
-  "name": "turtle-site",
+  "name": "turtle",
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "dev": "wrangler dev"
+    "desktop": "pnpm --filter @turtle/desktop tauri dev",
+    "desktop:build": "pnpm --filter @turtle/desktop tauri build",
+    "typecheck": "pnpm --filter @turtle/desktop typecheck"
   },
   "devDependencies": {
     "wrangler": "^4.173.1"
