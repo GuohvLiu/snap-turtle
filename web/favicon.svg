@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
-  <title id="t">鳄龟截图 Turtle</title>
-  <path d="M190 150 H322 C352 150 372 172 372 202 V226 h-14 v16 h14 V262 h-14 v16 h14 C372 320 322 366 256 372 C190 366 140 320 140 262 V246 h14 v-16 h-14 V214 h14 v-16 h-14 V202 C140 172 160 150 190 150 Z M277 250 H235 V292 H277 Z" fill="#6f55c9" fill-rule="evenodd"/><path d="M46 104 V46 H104 M408 46 H466 V104 M466 408 V466 H408 M104 466 H46 V408" fill="none" stroke="#6f55c9" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+  <title id="t">鳄龟截图</title>
+  <rect width="512" height="512" rx="100" fill="#ffffff"/>
+  <g fill="#2fb27c">
+    <path d="M26 434C26 248 112 152 200 152C288 152 374 248 374 434Z"/>
+    <rect x="88" y="418" width="62" height="56" rx="16"/>
+    <rect x="250" y="418" width="62" height="56" rx="16"/>
+    <path d="M320 312C320 270 358 244 400 244C450 244 486 276 486 316C486 358 450 386 400 386C358 386 320 356 320 324Z"/>
+  </g>
+  <circle cx="404" cy="280" r="12" fill="#ffffff"/>
 </svg>
