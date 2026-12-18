@@ -99,7 +99,32 @@ npm run dev      # 本地起在 8787
 npm run deploy   # 发布
 ```
 
-推到 `main` 由 `.github/workflows/deploy.yml` 自动发布；仓库 Secrets 里放 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。
+配置全在根目录 `wrangler.jsonc`：Worker 名 `snap-turtle`，资源目录 `./web`，`routes` 里写着 `snap.guohv.com` 并开了 `custom_domain`。换域名只改这一处，改完重新发布，解析记录由 Worker 自己建；域名不在同一个 Cloudflare 账号下会失败。
+
+## 发布上线
+
+推 `main` 就是上线，`.github/workflows/deploy.yml` 里只有一步 `npx --yes wrangler@4 deploy`，没有构建（官网这页是手写的静态文件，等换成构建产物再补这一步）。手动发一次时用 `npm run deploy`，控制台的 Workers & Pages 里能看到版本列表与回滚入口。
+
+**Cloudflare 侧**
+
+令牌在控制台右上角头像 → API 凭据 → API 令牌 → 创建自定义令牌，权限三组：
+
+| 权限 | 范围 | 少了会怎样 |
+| --- | --- | --- |
+| Workers Scripts → 编辑 | 账户 | 传不上去，第一步就 403 |
+| Workers Routes → 编辑 | 区域 `guohv.com` | 绑不上 `snap.guohv.com` |
+| Account Settings → 读取 | 账户 | 不带账号 ID 跑时会卡住 |
+
+建完那串值只显示一次，先复制走。
+
+**GitHub 侧**
+
+仓库 → Settings → Secrets and variables → Actions → New repository secret，两条：
+
+- `CLOUDFLARE_API_TOKEN`：上一步的令牌值
+- `CLOUDFLARE_ACCOUNT_ID`：账号 ID，控制台首页右栏或 `npx wrangler whoami` 都能看到
+
+密钥按仓库各存一份，不跨仓库共享。桌面端的安装包将来走 Releases，仓库里有 `v*` 标签的约定，发布前先把标签打上，安装包与 `latest.json` 一起传。
 
 **协议**
 
